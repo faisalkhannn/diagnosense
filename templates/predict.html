@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% block title %}Symptom Checker — HealthPredict AI{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container-md">
+
+        <!-- STEP INDICATOR -->
+        <div class="steps-indicator" id="steps-indicator">
+            <div class="step active" data-step="1">
+                <div class="step-circle">1</div>
+                <span>Select Symptoms</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+                <div class="step-circle">2</div>
+                <span>Review</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+                <div class="step-circle">3</div>
+                <span>Results</span>
+            </div>
+        </div>
+
+        <!-- STEP 1: Select Symptoms -->
+        <div class="step-panel active" id="step-1">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2>What are you feeling?</h2>
+                    <p>Search for symptoms, click on the body map, or type your own custom symptom.</p>
+                </div>
+
+                <!-- INPUT TABS: Search | Body Map | Custom -->
+                <div class="input-tabs">
+                    <button class="input-tab active" data-tab="search-tab">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <button class="input-tab" data-tab="bodymap-tab">
+                        <i class="fas fa-person"></i> Body Map
+                    </button>
+                    <button class="input-tab" data-tab="custom-tab">
+                        <i class="fas fa-pen"></i> Custom Symptom
+                    </button>
+                </div>
+
+                <!-- TAB 1: Search -->
+                <div class="tab-panel active" id="search-tab">
+                    <div class="search-wrapper">
+                        <div class="search-input-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="symptom-search" placeholder="Type to search symptoms (e.g., headache, fever...)" autocomplete="off" />
+                        </div>
+                        <div class="autocomplete-dropdown" id="autocomplete-dropdown"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Body Map -->
+                <div class="tab-panel" id="bodymap-tab">
+                    <div class="bodymap-container">
+                        <div class="bodymap-figure">
+                            <svg viewBox="0 0 200 450" class="body-svg" id="body-svg">
+                                <!-- Head -->
+                                <ellipse cx="100" cy="35" rx="25" ry="30" class="body-part" data-part="head" />
+                                <text x="100" y="38" class="body-label">Head</text>
+
+                                <!-- Face -->
+                                <circle cx="100" cy="30" r="12" class="body-part face-inner" data-part="face" />
+                                <text x="100" y="34" class="body-label small">Face</text>
+
+                                <!-- Neck / Throat -->
+                                <rect x="90" y="65" width="20" height="15" rx="4" class="body-part" data-part="mouth_throat" />
+                                <text x="100" y="76" class="body-label small">Throat</text>
+
+                                <!-- Chest -->
+                                <path d="M60,80 Q60,82 65,95 L75,135 Q100,145 125,135 L135,95 Q140,82 140,80 Z" class="body-part" data-part="chest" />
+                                <text x="100" y="115" class="body-label">Chest</text>
+
+                                <!-- Abdomen -->
+                                <path d="M75,135 Q100,145 125,135 L120,195 Q100,205 80,195 Z" class="body-part" data-part="abdomen" />
+                                <text x="100" y="170" class="body-label">Stomach</text>
+
+                                <!-- Liver area -->
+                                <ellipse cx="115" cy="150" rx="15" ry="12" class="body-part" data-part="liver" />
+                                <text x="115" y="154" class="body-label small">Liver</text>
+
+                                <!-- Left Arm -->
+                                <path d="M60,80 L40,90 L25,150 L20,210 L30,212 L38,155 L48,100 L60,95 Z" class="body-part" data-part="arms" />
+                                <text x="30" y="150" class="body-label small">Arm</text>
+
+                                <!-- Right Arm -->
+                                <path d="M140,80 L160,90 L175,150 L180,210 L170,212 L162,155 L152,100 L140,95 Z" class="body-part" data-part="arms" />
+                                <text x="170" y="150" class="body-label small">Arm</text>
+
+                                <!-- Reproductive -->
+                                <ellipse cx="100" cy="210" rx="18" ry="10" class="body-part" data-part="reproductive" />
+                                <text x="100" y="213" class="body-label small">Pelvic</text>
+
+                                <!-- Left Leg -->
+                                <path d="M80,195 L75,280 L68,370 L62,420 L78,422 L82,375 L88,285 L90,210 Z" class="body-part" data-part="legs" />
+                                <text x="72" y="320" class="body-label small">Leg</text>
+
+                                <!-- Right Leg -->
+                                <path d="M120,195 L125,280 L132,370 L138,420 L122,422 L118,375 L112,285 L110,210 Z" class="body-part" data-part="legs" />
+                                <text x="128" y="320" class="body-label small">Leg</text>
+
+                                <!-- Skin (whole body outline) -->
+                                <rect x="5" y="425" width="90" height="20" rx="10" class="body-part skin-btn" data-part="skin" />
+                                <text x="50" y="438" class="body-label">🩹 Skin Issues</text>
+
+                                <!-- General -->
+                                <rect x="105" y="425" width="90" height="20" rx="10" class="body-part general-btn" data-part="general" />
+                                <text x="150" y="438" class="body-label">🌡️ General</text>
+                            </svg>
+                        </div>
+
+                        <!-- Symptoms panel (shows when body part clicked) -->
+                        <div class="bodymap-symptoms" id="bodymap-symptoms">
+                            <div class="bodymap-placeholder">
+                                <i class="fas fa-hand-pointer"></i>
+                                <p>Click on a body part to see related symptoms</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Custom Symptom -->
+                <div class="tab-panel" id="custom-tab">
+                    <div class="custom-symptom-box">
+                        <div class="custom-info">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Can't find your symptom in the search? Type it here. Custom symptoms will be noted in your report, but the AI prediction will primarily use recognized symptoms.</p>
+                        </div>
+                        <div class="custom-input-group">
+                            <input type="text" id="custom-symptom-input" placeholder="Type your symptom (e.g., leg pain, burning eyes...)" />
+                            <button class="btn btn-primary" id="add-custom-btn">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SELECTED SYMPTOMS -->
+                <div class="selected-area">
+                    <div class="selected-header">
+                        <h3>
+                            <i class="fas fa-list-check"></i> Selected Symptoms
+                            <span class="count-badge" id="symptom-count">0</span>
+                        </h3>
+                        <button class="btn btn-sm btn-ghost text-danger" id="clear-all-btn" style="display:none;">
+                            <i class="fas fa-trash-alt"></i> Clear All
+                        </button>
+                    </div>
+                    <div class="selected-symptoms" id="selected-symptoms">
+                        <div class="empty-state" id="empty-state">
+                            <i class="fas fa-hand-pointer"></i>
+                            <p>Search, use the body map, or type custom symptoms</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-actions">
+                    <button class="btn btn-primary btn-lg" id="to-step-2-btn" disabled>
+                        Review Symptoms <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: Review -->
+        <div class="step-panel" id="step-2">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2>Review your symptoms</h2>
+                    <p>Make sure everything looks correct before we analyze.</p>
+                </div>
+                <div class="review-symptoms" id="review-symptoms"></div>
+                <div id="custom-note" class="custom-note" style="display:none;">
+                    <i class="fas fa-info-circle"></i>
+                    <span></span>
+                </div>
+                <div class="panel-actions two-actions">
+                    <button class="btn btn-outline btn-lg" id="back-to-step-1">
+                        <i class="fas fa-arrow-left"></i> Go Back
+                    </button>
+                    <button class="btn btn-primary btn-lg" id="predict-btn">
+                        <i class="fas fa-search-plus"></i> Analyze Symptoms
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOADING -->
+        <div class="step-panel" id="loading-panel">
+            <div class="panel-card loading-card">
+                <div class="loading-animation">
+                    <div class="pulse-ring"></div>
+                    <i class="fas fa-heartbeat loading-icon"></i>
+                </div>
+                <h2>Analyzing your symptoms...</h2>
+                <p>Our AI model is processing your inputs</p>
+            </div>
+        </div>
+
+        <!-- ERROR -->
+        <div id="error-box" class="error-box" style="display:none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="error-msg"></span>
+        </div>
+
+        <!-- STEP 3: Results -->
+        <div class="step-panel" id="step-3">
+            <div class="result-banner" id="result-banner">
+                <div class="result-banner-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <div class="result-banner-text">
+                    <p class="result-label">Predicted Condition</p>
+                    <h2 id="result-disease-name">—</h2>
+                    <p id="result-description">—</p>
+                </div>
+                <button class="btn btn-white btn-sm" id="export-pdf-btn" title="Download PDF Report">
+                    <i class="fas fa-file-pdf"></i> Export PDF
+                </button>
+            </div>
+
+            <!-- Prediction Note -->
+            <div class="prediction-note" id="prediction-note" style="display:none;">
+                <i class="fas fa-info-circle"></i>
+                <span id="prediction-note-text"></span>
+            </div>
+
+            <!-- Similar Diseases -->
+            <div class="similar-diseases-card" id="similar-diseases-card" style="display:none;">
+                <h3><i class="fas fa-diagram-project"></i> Similar Conditions</h3>
+                <div class="similar-list" id="similar-list"></div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="results-grid">
+                <div class="rec-card">
+                    <div class="rec-card-header precaution-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Precautions</h3>
+                    </div>
+                    <ul class="rec-list" id="precautions-list"></ul>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-header workout-header">
+                        <i class="fas fa-dumbbell"></i>
+                        <h3>Recommended Workouts</h3>
+                    </div>
+                    <ul class="rec-list" id="workout-list"></ul>
+                </div>
+                <div class="rec-card">
+                    <div class="rec-card-header diet-header">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Diet Plan</h3>
+                    </div>
+                    <ul class="rec-list" id="diet-list"></ul>
+                </div>
+            </div>
+
+            <div class="disclaimer-bar">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p><strong>Disclaimer:</strong> This is not a medical diagnosis. Always consult a healthcare professional.</p>
+            </div>
+
+            <div class="panel-actions two-actions">
+                <button class="btn btn-outline btn-lg" id="new-prediction-btn">
+                    <i class="fas fa-redo"></i> New Prediction
+                </button>
+                <a href="/tracker" class="btn btn-primary btn-lg">
+                    <i class="fas fa-chart-line"></i> Go to Tracker
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pdf_export.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,206 @@
+{
+    "head": {
+        "label": "Head",
+        "symptoms": [
+            "headache",
+            "dizziness",
+            "loss of balance",
+            "lack of concentration",
+            "altered sensorium",
+            "visual disturbances",
+            "blurred and distorted vision",
+            "spinning movements"
+        ]
+    },
+    "face": {
+        "label": "Face / Eyes / Ears / Nose",
+        "symptoms": [
+            "puffy face and eyes",
+            "sunken eyes",
+            "watering from eyes",
+            "redness of eyes",
+            "sinus pressure",
+            "runny nose",
+            "congestion",
+            "loss of smell",
+            "pain behind the eyes",
+            "yellowing of eyes"
+        ]
+    },
+    "mouth_throat": {
+        "label": "Mouth & Throat",
+        "symptoms": [
+            "patches in throat",
+            "throat irritation",
+            "ulcers on tongue",
+            "slurred speech",
+            "swelled lymph nodes",
+            "enlarged thyroid",
+            "excessive hunger",
+            "loss of appetite",
+            "bitter taste",
+            "metallic taste",
+            "internal itching",
+            "passage of gases"
+        ]
+    },
+    "chest": {
+        "label": "Chest & Lungs",
+        "symptoms": [
+            "chest pain",
+            "breathlessness",
+            "cough",
+            "continuous sneezing",
+            "phlegm",
+            "blood in sputum",
+            "rusty sputum",
+            "mucoid sputum",
+            "fast heart rate",
+            "palpitations",
+            "prominent veins on calf"
+        ]
+    },
+    "abdomen": {
+        "label": "Stomach & Abdomen",
+        "symptoms": [
+            "stomach pain",
+            "acidity",
+            "vomiting",
+            "nausea",
+            "abdominal pain",
+            "stomach bleeding",
+            "distention of abdomen",
+            "swelling of stomach",
+            "belly pain",
+            "constipation",
+            "diarrhoea",
+            "pain during bowel movements",
+            "bloody stool",
+            "indigestion",
+            "passage of gases"
+        ]
+    },
+    "liver": {
+        "label": "Liver & Kidneys",
+        "symptoms": [
+            "yellowish skin",
+            "yellowing of eyes",
+            "dark urine",
+            "acute liver failure",
+            "fluid overload",
+            "swelling of stomach",
+            "liver pain",
+            "bladder discomfort",
+            "foul smell of urine",
+            "continuous feel of urine",
+            "burning micturition",
+            "spotting urination",
+            "yellow urine",
+            "polyuria"
+        ]
+    },
+    "skin": {
+        "label": "Skin (Whole Body)",
+        "symptoms": [
+            "itching",
+            "skin rash",
+            "nodal skin eruptions",
+            "pus filled pimples",
+            "blackheads",
+            "skin peeling",
+            "silver like dusting",
+            "small dents in nails",
+            "inflammatory nails",
+            "blister",
+            "red sore around nose",
+            "yellow crust ooze",
+            "dischromic patches",
+            "bruising",
+            "red spots over body",
+            "scurring"
+        ]
+    },
+    "arms": {
+        "label": "Arms & Hands",
+        "symptoms": [
+            "joint pain",
+            "muscle wasting",
+            "muscle weakness",
+            "stiff neck",
+            "swelling joints",
+            "movement stiffness",
+            "painful walking",
+            "weakness of one body side",
+            "cold hands and feets",
+            "swollen extremeties",
+            "swollen blood vessels"
+        ]
+    },
+    "legs": {
+        "label": "Legs & Feet",
+        "symptoms": [
+            "joint pain",
+            "knee pain",
+            "hip joint pain",
+            "painful walking",
+            "muscle weakness",
+            "swelling joints",
+            "swollen legs",
+            "swollen extremeties",
+            "cold hands and feets",
+            "cramps",
+            "varicose veins",
+            "prominent veins on calf",
+            "weakness in limbs"
+        ]
+    },
+    "general": {
+        "label": "General / Whole Body",
+        "symptoms": [
+            "high fever",
+            "mild fever",
+            "continuous fever",
+            "chills",
+            "shivering",
+            "sweating",
+            "fatigue",
+            "lethargy",
+            "malaise",
+            "weight gain",
+            "weight loss",
+            "restlessness",
+            "anxiety",
+            "mood swings",
+            "irritability",
+            "depression",
+            "muscle pain",
+            "back pain",
+            "neck pain",
+            "body pain",
+            "weakness of one body side",
+            "loss of appetite",
+            "excessive hunger",
+            "dehydration",
+            "irregular sugar level",
+            "obesity",
+            "increased appetite",
+            "toxic look typhos",
+            "unsteadiness",
+            "receiving blood transfusion",
+            "receiving unsterile injections",
+            "family history"
+        ]
+    },
+    "reproductive": {
+        "label": "Reproductive System",
+        "symptoms": [
+            "abnormal menstruation",
+            "extra marital contacts",
+            "painful walking",
+            "irritation in anus",
+            "bladder discomfort",
+            "foul smell of urine",
+            "continuous feel of urine"
+        ]
+    }
+}

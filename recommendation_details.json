@@ -1,0 +1,105 @@
+{
+    "default_plan": {
+        "duration": "2 weeks",
+        "frequency": "Daily",
+        "details": "Follow this recommendation consistently for best results. Track your progress daily and consult a healthcare professional if symptoms persist.",
+        "tips": [
+            "Set a daily reminder on your phone",
+            "Keep a journal to note how you feel",
+            "Be consistent — results take time",
+            "Consult your doctor before making major changes"
+        ]
+    },
+    "recommendations": {
+        "rest": {
+            "title": "Get Adequate Rest",
+            "description": "Your body heals and recovers during rest. Adequate sleep and rest periods allow your immune system to function optimally.",
+            "plan": "Aim for 7-9 hours of sleep per night. Take short 20-minute rest breaks during the day if feeling fatigued.",
+            "duration": "Ongoing",
+            "frequency": "Daily",
+            "tracking_unit": "hours of sleep",
+            "daily_target": 8,
+            "tips": [
+                "Maintain a consistent sleep schedule",
+                "Avoid screens 1 hour before bed",
+                "Keep your bedroom cool and dark",
+                "Avoid caffeine after 2 PM"
+            ]
+        },
+        "drink plenty of water": {
+            "title": "Stay Hydrated",
+            "description": "Water is essential for every cell in your body. Proper hydration helps flush toxins, aids digestion, and supports immune function.",
+            "plan": "Drink at least 8 glasses (2 liters) of water spread throughout the day. Increase intake if you are active or in hot weather.",
+            "duration": "Ongoing",
+            "frequency": "Daily",
+            "tracking_unit": "glasses of water",
+            "daily_target": 8,
+            "tips": [
+                "Start your day with a glass of water",
+                "Carry a water bottle everywhere",
+                "Set hourly reminders to drink",
+                "Eat water-rich fruits like watermelon"
+            ]
+        },
+        "exercise": {
+            "title": "Regular Physical Exercise",
+            "description": "Exercise improves cardiovascular health, boosts immunity, reduces stress, and helps maintain a healthy weight.",
+            "plan": "Start with 20-30 minutes of moderate exercise like brisk walking. Gradually increase intensity over weeks.",
+            "duration": "4 weeks minimum",
+            "frequency": "5 times per week",
+            "tracking_unit": "minutes of exercise",
+            "daily_target": 30,
+            "tips": [
+                "Start slow if you are new to exercise",
+                "Walking counts as exercise",
+                "Find an activity you enjoy",
+                "Exercise with a friend for motivation"
+            ]
+        },
+        "healthy diet": {
+            "title": "Maintain a Healthy Diet",
+            "description": "A balanced diet provides your body with essential nutrients needed for recovery and maintaining good health.",
+            "plan": "Include fruits, vegetables, whole grains, and lean proteins in every meal. Reduce processed foods and sugar.",
+            "duration": "Ongoing",
+            "frequency": "Every meal",
+            "tracking_unit": "healthy meals",
+            "daily_target": 3,
+            "tips": [
+                "Meal prep on weekends",
+                "Eat the rainbow — colorful vegetables",
+                "Read nutrition labels",
+                "Cook at home more often"
+            ]
+        },
+        "meditation": {
+            "title": "Practice Meditation",
+            "description": "Meditation reduces stress, improves focus, and has been shown to positively affect immune response and overall mental health.",
+            "plan": "Start with 10 minutes of guided meditation daily. Increase to 20 minutes as you get comfortable.",
+            "duration": "4 weeks minimum",
+            "frequency": "Daily",
+            "tracking_unit": "minutes of meditation",
+            "daily_target": 15,
+            "tips": [
+                "Use apps like Headspace or Calm",
+                "Find a quiet, comfortable spot",
+                "Focus on your breathing",
+                "Be patient — it gets easier"
+            ]
+        },
+        "follow up": {
+            "title": "Follow Up with Doctor",
+            "description": "Regular medical follow-ups ensure your condition is being monitored and treatment is adjusted as needed.",
+            "plan": "Schedule a follow-up appointment within 1-2 weeks. Keep a symptom diary to share with your doctor.",
+            "duration": "As recommended by doctor",
+            "frequency": "As scheduled",
+            "tracking_unit": "appointments kept",
+            "daily_target": 1,
+            "tips": [
+                "Write down questions before your visit",
+                "Bring your symptom diary",
+                "Be honest about your symptoms",
+                "Follow prescribed treatment plans"
+            ]
+        }
+    }
+}

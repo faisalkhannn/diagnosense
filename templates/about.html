@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}About — DiagnoSense{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container-md">
+
+        <div class="page-header centered">
+            <h1>How It Works</h1>
+            <p>Understanding the technology behind DiagnoSense</p>
+        </div>
+
+        <!-- Pipeline -->
+        <div class="about-card">
+            <h2><i class="fas fa-project-diagram"></i> ML Pipeline</h2>
+            <div class="pipeline-steps">
+                <div class="pipe-step">
+                    <div class="pipe-icon"><i class="fas fa-database"></i></div>
+                    <h4>Data Collection</h4>
+                    <p>Training dataset with 4920 records, 132 symptoms, and 41 diseases.</p>
+                </div>
+                <div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="pipe-step">
+                    <div class="pipe-icon"><i class="fas fa-broom"></i></div>
+                    <h4>Preprocessing</h4>
+                    <p>Remove duplicates, encode labels, and apply data augmentation.</p>
+                </div>
+                <div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="pipe-step">
+                    <div class="pipe-icon"><i class="fas fa-brain"></i></div>
+                    <h4>Model Training</h4>
+                    <p>Train KNN, Naive Bayes, and Random Forest classifiers.</p>
+                </div>
+                <div class="pipe-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="pipe-step">
+                    <div class="pipe-icon"><i class="fas fa-check-double"></i></div>
+                    <h4>Evaluation</h4>
+                    <p>Compare accuracy, RMSE, and select the best model.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Comparison -->
+        <div class="about-card">
+            <h2><i class="fas fa-chart-bar"></i> Model Comparison</h2>
+            <p class="card-subtitle">Performance of all three trained models</p>
+
+            <div class="model-comparison" id="model-comparison">
+                <div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Loading scores...</div>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="about-card">
+            <h2><i class="fas fa-layer-group"></i> Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <strong>Python</strong>
+                    <span>Backend Language</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Flask</strong>
+                    <span>Web Framework</span>
+                </div>
+                <div class="tech-item">
+                    <strong>scikit-learn</strong>
+                    <span>ML Library</span>
+                </div>
+                <div class="tech-item">
+                    <strong>SQLite</strong>
+                    <span>Database</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Pandas / NumPy</strong>
+                    <span>Data Processing</span>
+                </div>
+                <div class="tech-item">
+                    <strong>HTML / CSS / JS</strong>
+                    <span>Frontend</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const res = await fetch("/api/model-scores");
+        const scores = await res.json();
+        const container = document.getElementById("model-comparison");
+
+        const models = [
+            {key: "knn", name: "K-Nearest Neighbors", icon: "fa-circle-nodes", color: "#6366f1"},
+            {key: "mnb", name: "Multinomial Naive Bayes", icon: "fa-brain", color: "#06b6d4", badge: "Selected"},
+            {key: "rf", name: "Random Forest", icon: "fa-tree", color: "#10b981"}
+        ];
+
+        container.innerHTML = models.map(m => {
+            const s = scores[m.key];
+            return `
+                <div class="model-card ${m.badge ? 'selected-model' : ''}">
+                    ${m.badge ? '<div class="model-badge">✓ Primary Model</div>' : ''}
+                    <div class="model-icon" style="color:${m.color}"><i class="fas ${m.icon}"></i></div>
+                    <h3>${m.name}</h3>
+                    <div class="model-stats">
+                        <div class="model-stat">
+                            <span class="stat-label">Train Accuracy</span>
+                            <span class="stat-value">${s.train_acc}%</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width:${s.train_acc}%;background:${m.color}"></div></div>
+                        </div>
+                        <div class="model-stat">
+                            <span class="stat-label">Test Accuracy</span>
+                            <span class="stat-value">${s.test_acc}%</span>
+                            <div class="stat-bar"><div class="stat-fill" style="width:${s.test_acc}%;background:${m.color}"></div></div>
+                        </div>
+                        <div class="model-stat">
+                            <span class="stat-label">Train RMSE</span>
+                            <span class="stat-value">${s.train_rmse}</span>
+                        </div>
+                        <div class="model-stat">
+                            <span class="stat-label">Test RMSE</span>
+                            <span class="stat-value">${s.test_rmse}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    } catch (e) {
+        document.getElementById("model-comparison").innerHTML = '<p>Failed to load model scores.</p>';
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Health Tracker — HealthPredict AI{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container-md">
+
+        <div class="page-header">
+            <div>
+                <h1><i class="fas fa-chart-line"></i> Health Tracker</h1>
+                <p>Track your daily health recommendations and build healthy habits.</p>
+            </div>
+        </div>
+
+        <!-- Stats Summary -->
+        <div class="tracker-stats" id="tracker-stats">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-list-check"></i></div>
+                <div class="stat-info">
+                    <span class="stat-num" id="active-goals">0</span>
+                    <span class="stat-label">Active Goals</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <span class="stat-num" id="today-done">0</span>
+                    <span class="stat-label">Done Today</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-fire"></i></div>
+                <div class="stat-info">
+                    <span class="stat-num" id="best-streak">0</span>
+                    <span class="stat-label">Best Streak</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fas fa-percentage"></i></div>
+                <div class="stat-info">
+                    <span class="stat-num" id="week-avg">0%</span>
+                    <span class="stat-label">This Week</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracker Items -->
+        <div class="tracker-list" id="tracker-list">
+            <div class="loading-state">
+                <i class="fas fa-spinner fa-spin"></i> Loading your tracker...
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="tracker-empty" id="tracker-empty" style="display:none;">
+            <div class="empty-illustration">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+            <h3>No active goals yet</h3>
+            <p>Get a prediction first, then add recommendations to your tracker.</p>
+            <a href="{{ url_for('predict_page') }}" class="btn btn-primary">
+                <i class="fas fa-stethoscope"></i> Start a Prediction
+            </a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tracker.js') }}"></script>
+{% endblock %}

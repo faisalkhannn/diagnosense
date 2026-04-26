@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Recommendation Detail — HealthPredict AI{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container-md">
+
+        <a href="javascript:history.back()" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Results
+        </a>
+
+        <div class="rec-detail-card" id="rec-detail-card">
+            <div class="rec-detail-loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading details...
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const card = document.getElementById("rec-detail-card");
+    const urlParams = new URLSearchParams(window.location.search);
+    const recText = urlParams.get("rec") || "{{ category }}";
+    const predictionId = "{{ prediction_id }}";
+    const category = "{{ category }}";
+
+    try {
+        const res = await fetch("/api/recommendation-detail", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({recommendation: recText})
+        });
+        const data = await res.json();
+
+        card.innerHTML = `
+            <div class="rec-detail-header">
+                <div class="rec-detail-icon ${category}">
+                    <i class="fas ${category === 'precaution' ? 'fa-shield-alt' : category === 'workout' ? 'fa-dumbbell' : 'fa-utensils'}"></i>
+                </div>
+                <div>
+                    <h1>${data.title || recText}</h1>
+                    <span class="rec-badge">${category}</span>
+                </div>
+            </div>
+
+            <div class="rec-detail-body">
+                <div class="detail-section">
+                    <h3><i class="fas fa-info-circle"></i> About</h3>
+                    <p>${data.description || "Follow this recommendation consistently."}</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3><i class="fas fa-clipboard-list"></i> Your Plan</h3>
+                    <p>${data.plan || "Follow daily as recommended."}</p>
+                    <div class="plan-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span><strong>Duration:</strong> ${data.duration || "2 weeks"}</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-repeat"></i>
+                            <span><strong>Frequency:</strong> ${data.frequency || "Daily"}</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-bullseye"></i>
+                            <span><strong>Daily Target:</strong> ${data.daily_target || 1} ${data.tracking_unit || "times"}</span>
+                        </div>
+                    </div>
+                </div>
+
+                ${data.tips && data.tips.length > 0 ? `
+                <div class="detail-section">
+                    <h3><i class="fas fa-lightbulb"></i> Tips for Success</h3>
+                    <ul class="tips-list">
+                        ${data.tips.map(t => `<li><i class="fas fa-check"></i> ${t}</li>`).join("")}
+                    </ul>
+                </div>
+                ` : ""}
+            </div>
+
+            <div class="rec-detail-actions">
+                <button class="btn btn-primary btn-lg" id="add-to-tracker-btn">
+                    <i class="fas fa-plus"></i> Add to My Tracker
+                </button>
+            </div>
+        `;
+
+        document.getElementById("add-to-tracker-btn")?.addEventListener("click", async () => {
+            const btn = document.getElementById("add-to-tracker-btn");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+
+            const res2 = await fetch("/api/tracker/add", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    prediction_id: parseInt(predictionId) || null,
+                    recommendation_text: recText,
+                    category: category,
+                    daily_target: data.daily_target || 1,
+                    tracking_unit: data.tracking_unit || "times completed"
+                })
+            });
+
+            if (res2.ok) {
+                btn.innerHTML = '<i class="fas fa-check"></i> Added to Tracker!';
+                btn.classList.remove("btn-primary");
+                btn.classList.add("btn-success");
+                setTimeout(() => window.location.href = "/tracker", 1000);
+            } else {
+                btn.innerHTML = '<i class="fas fa-times"></i> Error — Try Again';
+                btn.disabled = false;
+            }
+        });
+
+    } catch (err) {
+        card.innerHTML = `<div class="error-state"><i class="fas fa-exclamation-triangle"></i><p>Failed to load details. Please go back and try again.</p></div>`;
+    }
+});
+</script>
+{% endblock %}
